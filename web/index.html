@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Price Compare — Multi-Platform Deals &amp; Recommendations</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">GP</div>
+        <div>
+          <div class="brand-title">GAME PRICE COMPARE</div>
+          <div class="brand-sub">PC • Switch • Xbox • PlayStation • iOS • Android</div>
+        </div>
+      </div>
+
+      <form class="search-form" id="searchForm" autocomplete="off">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search a game (e.g. Elden Ring, Breath of the Wild, Hollow Knight...)"
+          aria-label="Search game title"
+        />
+        <button type="submit" class="btn btn-primary" id="searchBtn">Search</button>
+        <button type="button" class="btn btn-ghost" id="topDealsBtn">Top Deals</button>
+      </form>
+
+      <div class="currency-group">
+        <label for="currencySelect" class="currency-label">Currency</label>
+        <select id="currencySelect" class="currency-select" aria-label="Display currency"></select>
+        <button type="button" class="btn btn-ghost btn-icon" id="refreshRatesBtn" title="Refresh exchange rates" aria-label="Refresh exchange rates">↻</button>
+      </div>
+    </header>
+
+    <!-- Sub-App Navigation Tabs -->
+    <nav class="nav-tabs" aria-label="App sections">
+      <button type="button" class="nav-tab active" id="tabCompare" data-tab="compare">
+        Price Compare
+      </button>
+      <button type="button" class="nav-tab" id="tabRecommend" data-tab="recommend">
+        <span id="tabRecommendLabel">★ Recommendations</span>
+      </button>
+      <div class="mode-badge" id="modeBadge" title="Connection mode">Checking API...</div>
+    </nav>
+
+    <!-- VIEW 1: PRICE COMPARE -->
+    <section class="view-section" id="compareView">
+      <!-- Platform Selector Bar -->
+      <div class="platform-bar">
+        <span class="platform-label">PLATFORM</span>
+        <div class="platform-pills" id="platformPills"></div>
+      </div>
+
+      <div class="workspace-grid">
+        <!-- Left Sidebar: Ranked Games List -->
+        <aside class="sidebar">
+          <div class="sidebar-header" id="resultsHeader">GAMES — MOST POPULAR</div>
+          <div class="sidebar-scroll" id="resultsContainer"></div>
+        </aside>
+
+        <!-- Right Pane: Price Listings Detail Page -->
+        <main class="main-pane" id="compareMain">
+          <div class="empty-state" id="compareEmpty">
+            <div class="empty-icon">🎮</div>
+            <h2>Compare Game Prices Across Platforms</h2>
+            <p>Search any title above or pick a popular suggestion on the left.<br />
+            Results are ranked by <strong>relevance &amp; popularity</strong>; each game's price listings are sorted <strong>lowest → highest</strong>.</p>
+          </div>
+          <div id="compareDetail" class="hidden"></div>
+        </main>
+      </div>
+    </section>
+
+    <!-- VIEW 2: RECOMMENDATIONS SUB-APP -->
+    <section class="view-section hidden" id="recommendView">
+      <div class="workspace-grid rec-grid">
+        <!-- Left Sidebar: My Favorites & Taste Profile -->
+        <aside class="sidebar">
+          <div class="sidebar-header sidebar-header-row">
+            <span id="favHeader">MY FAVORITES (0)</span>
+            <button type="button" class="btn btn-ghost btn-xs hidden" id="favClearBtn">Clear All</button>
+          </div>
+
+          <div class="fav-add-box">
+            <form class="fav-search-form" id="favSearchForm" autocomplete="off">
+              <input type="text" id="favSearchInput" class="search-input search-input-sm" placeholder="Find a game you love..." />
+              <button type="submit" class="btn btn-primary btn-sm" id="favSearchBtn">+ Find</button>
+            </form>
+            <div class="fav-dropdown hidden" id="favDropdown"></div>
+          </div>
+
+          <div class="sidebar-scroll" id="favListContainer"></div>
+
+          <div class="taste-box">
+            <div class="taste-title">YOUR TASTE PROFILE</div>
+            <div class="taste-empty" id="tasteEmpty">Click "Find Recommendations" to analyze your favorite tags &amp; genres.</div>
+            <div class="taste-tags hidden" id="tasteTags"></div>
+          </div>
+        </aside>
+
+        <!-- Right Pane: Recommended For You -->
+        <main class="main-pane">
+          <div class="hero-card rec-hero">
+            <div class="hero-text">
+              <h1>Recommended For You</h1>
+              <p id="recSubtitle">Add games you love on the left (or star them in Price Compare), then generate tailored picks based on tags, genres, developers &amp; player reviews.</p>
+            </div>
+            <button type="button" class="btn btn-deal btn-lg" id="findRecsBtn">Find Recommendations</button>
+          </div>
+
+          <div class="filter-bar hidden" id="recFilterBar"></div>
+
+          <div class="empty-state" id="recEmpty">
+            <div class="empty-icon">✨</div>
+            <h2>Discover Your Next Favorite Game</h2>
+            <p>Add 1–3 favorite games on the left and click <strong>Find Recommendations</strong>.</p>
+          </div>
+
+          <div id="recListContainer"></div>
+        </main>
+      </div>
+    </section>
+
+    <!-- Status Bar -->
+    <footer class="statusbar">
+      <div id="statusMessage">Ready.</div>
+      <div class="status-right">
+        <span id="rateStatus">Loading exchange rates...</span>
+        <span id="storeStatus">Stores: ...</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

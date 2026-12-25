@@ -1,0 +1,23 @@
+# .NET Core / .NET
+bin/
+obj/
+*.exe
+*.dll
+*.pdb
+*.user
+*.userosscache
+*.sln
+*.suo
+*.cache
+
+# Visual Studio
+.vs/
+.vscode/
+.idea/
+
+# OS files
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
